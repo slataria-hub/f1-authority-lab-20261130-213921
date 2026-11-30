@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "repository": "slataria-hub/formula1",
+  "repositoryId": "1473346830",
+  "workflow": ".github/workflows/f1-draft-update.yml",
+  "branch": "refs/heads/main",
+  "allowed": ["new_sessions", "new_standings", "new_calendars", "new_seasons", "confirmed_participants", "compatible_future_schedule", "existing_media_rebinding"],
+  "independentSource": "https://api.jolpi.ca/ergast/f1/",
+  "mediaProfile": "circuits-only",
+  "seed": {
+    "releaseCommit": "4f0bf81d3283c38a3ef7b966073a67968ac6ff4e",
+    "releaseId": "21c8728348f145e7ef54b773ae1a19bea86ba5acd92a0ecd5cc9a3c08a2a1cfe",
+    "approvalType": "manual",
+    "approvalSha256": "66d628cea41cb21d3a7c88c4d550c04bc864ea436eff58625e535e79721dcbd8",
+    "deployedAt": "2026-11-28T15:04:24+00:00",
+    "smokeAt": "2026-11-28T15:04:57+00:00",
+    "runId": "46157539870"
+  }
+}

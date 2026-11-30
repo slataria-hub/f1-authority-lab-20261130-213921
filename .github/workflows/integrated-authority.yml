@@ -1,0 +1,61 @@
+name: Isolated integrated two-generation authority
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [seed, verify]
+        required: true
+      old_signer:
+        type: string
+        required: false
+      owner_pin:
+        type: string
+        required: false
+permissions: {}
+concurrency:
+  group: isolated-authority-lab
+  cancel-in-progress: false
+jobs:
+  lab:
+    if: github.repository != 'slataria-hub/formula1' && contains(github.repository, '/f1-authority-lab-') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONHASHSEED: '0'
+      F1_PUBLIC_PROFILE: circuits-only
+      OLD_SIGNER: ${{ inputs.old_signer }}
+      OWNER_PIN: ${{ inputs.owner_pin }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13.18'
+      - name: Verify exact synthetic lab source and runner dependencies
+        run: |
+          python3 -c 'import json,hashlib,pathlib; m=json.loads(pathlib.Path("LAB_SOURCE_MANIFEST.json").read_bytes()); assert all(hashlib.sha256(pathlib.Path(k).read_bytes()).hexdigest()==v for k,v in m["files"].items())'
+          python3 -m pip install --require-hashes --only-binary=:all: -r requirements-pages.lock
+          python3 -m pip check
+      - name: Record deterministic synthetic subjects (not acceptance)
+        run: python3 integrated_lab.py record
+      - name: Attest only previous-generation subjects
+        if: inputs.mode == 'seed'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: lab-evidence/old/*.json
+      - name: Attest only new-generation subjects
+        if: inputs.mode == 'verify'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: lab-evidence/new/*.json
+      - name: Verify actual signatures through the integrated fixture resolver
+        if: inputs.mode == 'verify'
+        run: python3 integrated_lab.py verify --old-signer "$OLD_SIGNER" --owner-pin "$OWNER_PIN"

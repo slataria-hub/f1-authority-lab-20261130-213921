@@ -1,0 +1,44 @@
+{
+  "basePolicy": {
+    "allowed": [
+      "new_sessions",
+      "new_standings",
+      "new_calendars",
+      "new_seasons",
+      "confirmed_participants",
+      "compatible_future_schedule",
+      "existing_media_rebinding"
+    ],
+    "branch": "refs/heads/main",
+    "independentSource": "https://api.jolpi.ca/ergast/f1/",
+    "mediaProfile": "circuits-only",
+    "repository": "slataria-hub/formula1",
+    "repositoryId": "1473346830",
+    "seed": {
+      "approvalSha256": "66d628cea41cb21d3a7c88c4d550c04bc864ea436eff58625e535e79721dcbd8",
+      "approvalType": "manual",
+      "deployedAt": "2026-11-28T15:04:24+00:00",
+      "releaseCommit": "4f0bf81d3283c38a3ef7b966073a67968ac6ff4e",
+      "releaseId": "21c8728348f145e7ef54b773ae1a19bea86ba5acd92a0ecd5cc9a3c08a2a1cfe",
+      "runId": "46157539870",
+      "smokeAt": "2026-11-28T15:04:57+00:00"
+    },
+    "version": 1,
+    "workflow": ".github/workflows/f1-draft-update.yml"
+  },
+  "codeOnly": "owner_dispatch_app_only",
+  "intervalMinutes": {
+    "afterRace": 30,
+    "between": 360,
+    "offseason": 1440,
+    "weekend": 15
+  },
+  "manualAdmission": "owner_pinned_A_B_only",
+  "ownerRollback": "exact_previous_attested",
+  "previous": {
+    "policySha256": "b381c80333348066677bb2a8a6f44213c0fcc32c8fb0050676d18ac60ffacbce",
+    "trustedCommit": "50f4fcf94e04467bcac7138d8ea2a633fb448d16"
+  },
+  "version": 2,
+  "interruptedRecovery": "owner_pinned_exact_current_attested"
+}
